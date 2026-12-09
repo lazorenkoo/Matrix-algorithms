@@ -11,9 +11,15 @@ from lab3.hmatrix import HMatrixNode, leading_svd, reconstruct
 
 def generate_3d_grid_matrix(k, neighborhood=27, seed=0):
     """Return CSR and dense matrices for an L × L × L grid."""
-    if k not in (2, 3, 4) or neighborhood not in (7, 27):
+    if k not in (2, 3, 4):
         raise ValueError("Choose k in {2, 3, 4} and neighborhood in {7, 27}.")
-    side = 2 ** k
+    return generate_cubic_grid_matrix(2 ** k, neighborhood, seed)
+
+
+def generate_cubic_grid_matrix(side, neighborhood=27, seed=0):
+    """Generate the same grid topology for any positive integer side length."""
+    if not isinstance(side, (int, np.integer)) or side < 1 or neighborhood not in (7, 27):
+        raise ValueError("Choose a positive integer side and neighborhood in {7, 27}.")
     size = side ** 3
     grid = np.arange(size).reshape((side,) * 3)
     rows, cols = [], []
